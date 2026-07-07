@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shitboxes — Mint</title>
+    <meta name="description"
+        content="333 beat-up shitboxes from an America that was never quite real. Free mint on Base.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="grain"></div>
+
+    <header class="hero">
+        <div class="hero__scrim"></div>
+        <div class="hero__content">
+            <p class="hero__eyebrow">WASHINGTON · EVERGREEN STATE</p>
+            <h1 class="hero__wordmark">SHITBOXES</h1>
+            <p class="hero__tagline">333 beat-up cars from an America that was never quite real.<br>Free mint. Base
+                mainnet.</p>
+        </div>
+    </header>
+
+    <main class="panel">
+
+        <!-- Odometer supply counter -->
+        <section class="odometer" aria-label="Mint progress">
+            <div class="odometer__display" id="odometer-display" aria-live="polite">
+                <span class="odo-digits" id="odo-minted">000</span>
+                <span class="odo-slash">/</span>
+                <span class="odo-digits" id="odo-max">333</span>
+            </div>
+            <p class="odometer__label">MINTED</p>
+        </section>
+
+        <!-- Status card: wallet, network, mint status, mint action -->
+        <section class="card" id="status-card">
+
+            <div id="wallet-disconnected" class="state-block">
+                <p class="state-block__text">Connect a wallet to check your allowlist status.</p>
+                <button id="connect-btn" class="btn btn--plate">CONNECT WALLET</button>
+                <p class="no-wallet-hint" id="no-wallet-hint" hidden>
+                    No wallet detected. Install <a href="https://metamask.io" target="_blank"
+                        rel="noopener">MetaMask</a>
+                    or <a href="https://www.coinbase.com/wallet" target="_blank" rel="noopener">Coinbase Wallet</a> to
+                    continue.
+                </p>
+            </div>
+
+            <div id="wrong-network" class="state-block" hidden>
+                <p class="state-block__text">Wrong network detected.</p>
+                <button id="switch-network-btn" class="btn btn--plate">SWITCH TO BASE</button>
+            </div>
+
+            <div id="wallet-connected" class="state-block" hidden>
+                <p class="wallet-address" id="wallet-address-display"></p>
+
+                <!-- Mint status (shown when mint isn't open yet) -->
+                <div id="mint-not-open" class="state-block" hidden>
+                    <p class="mint-status mint-status--closed">MINT NOT YET AVAILABLE</p>
+                    <p class="state-block__text state-block__text--muted">Check back soon, or watch our socials for the
+                        announcement.</p>
+                </div>
+
+                <!-- Allowlist checking -->
+                <div id="checking-allowlist" class="state-block" hidden>
+                    <p class="state-block__text">Checking allowlist…</p>
+                </div>
+
+                <!-- Not on allowlist -->
+                <div id="not-allowlisted" class="state-block" hidden>
+                    <p class="state-block__text state-block__text--muted">
+                        This wallet isn't on the allowlist for this phase.
+                    </p>
+                </div>
+
+                <!-- Already minted -->
+                <div id="already-minted" class="state-block" hidden>
+                    <p class="state-block__text">You've already minted your Shitbox.</p>
+                </div>
+
+                <!-- Sold out -->
+                <div id="sold-out" class="state-block" hidden>
+                    <p class="state-block__text">All 333 have been claimed.</p>
+                </div>
+
+                <!-- Ready to mint -->
+                <div id="ready-to-mint" class="state-block" hidden>
+                    <p class="state-block__text">You're on the list. One free Shitbox, one transaction.</p>
+                    <button id="mint-btn" class="btn btn--plate btn--large">MINT MY SHITBOX</button>
+                </div>
+
+                <!-- Pending tx -->
+                <div id="minting-pending" class="state-block" hidden>
+                    <p class="state-block__text">Confirming in your wallet…</p>
+                </div>
+
+                <!-- Success -->
+                <div id="minting-success" class="state-block" hidden>
+                    <p class="state-block__text">It's yours. Welcome to the junkyard.</p>
+                    <a id="tx-link" href="#" target="_blank" rel="noopener" class="tx-link">View transaction →</a>
+                </div>
+
+                <!-- Error -->
+                <div id="minting-error" class="state-block" hidden>
+                    <p class="state-block__text state-block__text--error" id="error-text"></p>
+                    <button id="retry-btn" class="btn btn--plate">TRY AGAIN</button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>Contract: <a id="contract-link" href="#" target="_blank" rel="noopener" class="mono-link"></a></p>
+            <p class="footer__note">Verify the contract address before signing anything. Never share your seed phrase.
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="mint.js"></script>
+</body>
+
+</html>
