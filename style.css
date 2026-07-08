@@ -286,6 +286,37 @@ a {
     color: var(--chrome-dim);
 }
 
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--plate-cream);
+    background: var(--asphalt-raised);
+    border: 1px solid var(--rust);
+    border-radius: 20px;
+    padding: 8px 18px;
+    margin-bottom: 18px;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-1px);
+    border-color: var(--rust-bright);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.social-link__icon {
+    width: 15px;
+    height: 15px;
+    fill: var(--rust-bright);
+    flex-shrink: 0;
+}
+
 .mono-link {
     font-family: var(--font-mono);
     word-break: break-all;
