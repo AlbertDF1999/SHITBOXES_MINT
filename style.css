@@ -55,7 +55,7 @@ a {
     padding: 0 24px 48px;
     background:
         linear-gradient(to bottom, rgba(22, 19, 15, 0.45) 0%, rgba(22, 19, 15, 0.95) 92%),
-        url("https://gateway.irys.xyz/5rtJi39qVHckGHuP9HKtxAVfpmixF5hwEwhaUnQ5Sqzd") center 30%/cover no-repeat,
+        url("https://ja3dp25vxlp4brunpalpj3y346md6twlzq2uxkijdmdkya4w7ula.mainnet-1.datasprite-cdn.com/5rtJi39qVHckGHuP9HKtxAVfpmixf5hwEwhaUnQ5Sqzd/") center 30%/cover no-repeat,
         radial-gradient(ellipse at 30% 20%, #2a2117 0%, #16130f 60%);
     border-bottom: 3px solid var(--rust);
     overflow: hidden;
