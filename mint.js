@@ -11,6 +11,8 @@ const CONFIG = {
     BLOCK_EXPLORER: "https://basescan.org",
     PROOFS_URL: "./proofs.json", // must be hosted alongside this page
 
+    WALLETCONNECT_PROJECT_ID: "7ec6668cf3849c5a4a76ade0c63f7060", // get one free at https://cloud.reown.com
+
     POLL_INTERVAL_MS: 15000,
 };
 
@@ -46,6 +48,7 @@ const $ = (id) => document.getElementById(id);
 
 const els = {
     connectBtn: $("connect-btn"),
+    walletConnectBtn: $("walletconnect-btn"),
     noWalletHint: $("no-wallet-hint"),
     walletDisconnected: $("wallet-disconnected"),
     wrongNetwork: $("wrong-network"),
@@ -89,6 +92,7 @@ function init() {
     readProvider = new ethers.JsonRpcProvider(CONFIG.RPC_URL);
 
     els.connectBtn.addEventListener("click", connectWallet);
+    els.walletConnectBtn.addEventListener("click", connectWithWalletConnect);
     els.switchNetworkBtn.addEventListener("click", switchNetwork);
     els.mintBtn.addEventListener("click", handleMint);
     els.retryBtn.addEventListener("click", () => refreshMintState());
@@ -104,11 +108,6 @@ function init() {
     // Reconnect automatically if the wallet already has this site authorized.
     if (window.ethereum && window.ethereum.selectedAddress) {
         connectWallet();
-    }
-
-    if (window.ethereum) {
-        window.ethereum.on?.("accountsChanged", () => window.location.reload());
-        window.ethereum.on?.("chainChanged", () => window.location.reload());
     }
 }
 
@@ -141,27 +140,71 @@ async function connectWallet() {
     }
 
     try {
-        browserProvider = new ethers.BrowserProvider(window.ethereum);
+        const rawProvider = window.ethereum;
+        browserProvider = new ethers.BrowserProvider(rawProvider);
         await browserProvider.send("eth_requestAccounts", []);
-        signer = await browserProvider.getSigner();
-        userAddress = await signer.getAddress();
 
-        const network = await browserProvider.getNetwork();
-        if (Number(network.chainId) !== CONFIG.CHAIN_ID_DEC) {
-            hideAll(els.walletDisconnected, els.walletConnected);
-            show(els.wrongNetwork);
-            return;
-        }
+        await finalizeConnection();
 
-        hideAll(els.walletDisconnected, els.wrongNetwork);
-        show(els.walletConnected);
-        els.walletAddressDisplay.textContent =
-            `${userAddress.slice(0, 6)}…${userAddress.slice(-4)}`;
-
-        await refreshMintState();
+        rawProvider.on?.("accountsChanged", () => window.location.reload());
+        rawProvider.on?.("chainChanged", () => window.location.reload());
     } catch (err) {
         console.error("Wallet connection failed:", err);
     }
+}
+
+// WalletConnect: for mobile browsers with no injected wallet extension
+// (e.g. plain Safari/Chrome). Shows a QR code / deep-link to connect any
+// WalletConnect-compatible wallet app instead of requiring window.ethereum.
+async function connectWithWalletConnect() {
+    try {
+        const { EthereumProvider } = await import(
+            "https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2/+esm"
+        );
+
+        const wcProvider = await EthereumProvider.init({
+            projectId: CONFIG.WALLETCONNECT_PROJECT_ID,
+            chains: [CONFIG.CHAIN_ID_DEC],
+            showQrModal: true,
+            metadata: {
+                name: "Shitboxes",
+                description: "333 beat-up shitboxes from an America that was never quite real.",
+                url: window.location.origin,
+                icons: [],
+            },
+        });
+
+        await wcProvider.enable();
+
+        browserProvider = new ethers.BrowserProvider(wcProvider);
+        await finalizeConnection();
+
+        wcProvider.on("disconnect", () => window.location.reload());
+        wcProvider.on("accountsChanged", () => window.location.reload());
+        wcProvider.on("chainChanged", () => window.location.reload());
+    } catch (err) {
+        console.error("WalletConnect connection failed:", err);
+    }
+}
+
+// Shared by both connection paths once browserProvider is set.
+async function finalizeConnection() {
+    signer = await browserProvider.getSigner();
+    userAddress = await signer.getAddress();
+
+    const network = await browserProvider.getNetwork();
+    if (Number(network.chainId) !== CONFIG.CHAIN_ID_DEC) {
+        hideAll(els.walletDisconnected, els.walletConnected);
+        show(els.wrongNetwork);
+        return;
+    }
+
+    hideAll(els.walletDisconnected, els.wrongNetwork);
+    show(els.walletConnected);
+    els.walletAddressDisplay.textContent =
+        `${userAddress.slice(0, 6)}…${userAddress.slice(-4)}`;
+
+    await refreshMintState();
 }
 
 async function switchNetwork() {
