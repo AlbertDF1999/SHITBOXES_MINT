@@ -61,6 +61,20 @@ def main():
         sys.exit(1)
 
     addresses_path = HERE / "addresses.json"
+    if not addresses_path.exists():
+        proofs_path = HERE / "proofs.json"
+        if proofs_path.exists():
+            print("No addresses.json found — deriving it from proofs.json's keys...")
+            with open(proofs_path) as f:
+                existing_proofs = json.load(f)
+            with open(addresses_path, "w") as f:
+                json.dump(list(existing_proofs.keys()), f, indent=2)
+            print(f"Created addresses.json with {len(existing_proofs)} addresses.\n")
+        else:
+            print("No addresses.json or proofs.json found. Starting fresh with just the new addresses.")
+            with open(addresses_path, "w") as f:
+                json.dump([], f)
+
     with open(addresses_path) as f:
         current = json.load(f)
 
