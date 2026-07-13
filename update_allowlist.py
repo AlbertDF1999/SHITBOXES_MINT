@@ -269,14 +269,19 @@ if (!ok || !allValid || dupes > 0) process.exit(1);
 '''
     (HERE / "allowlist.html").write_text(html)
 
+    # Write the new root to merkle_root_phase_2.txt automatically
+    root_file = HERE / "merkle_root_phase_2.txt"
+    root_file.write_text(root + "\n")
+
     print("\n" + "=" * 60)
     print("DONE.")
     print("=" * 60)
     print(f"\nNew Merkle root:\n{root}\n")
-    print("Cast command:")
+    print(f"Written to {root_file.name}")
+    print("\nCast command:")
     print(f'cast send {CONTRACT_ADDRESS} "setMerkleRoot(bytes32)" {root} '
           f'--rpc-url $RPC_URL --private-key $NEW_OWNER_PRIVATE_KEY')
-    print("\nFiles ready to push: addresses.json, proofs.json, allowlist.html")
+    print("\nFiles ready to push: addresses.json, proofs.json, allowlist.html, merkle_root_phase_2.txt")
 
 
 if __name__ == "__main__":
