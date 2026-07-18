@@ -412,3 +412,21 @@ a {
         padding: 24px 16px;
     }
 }
+
+/* ============================================================
+   ADDITION FOR SHITBOXES V2 (mint.js status message)
+   Append this to your existing style.css — do not overwrite.
+   ============================================================ */
+
+.mint-status-message {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--chrome);
+    min-height: 1.2em;
+    word-break: break-all;
+}
+
+.mint-status-message a {
+    color: var(--rust-bright);
+}

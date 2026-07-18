@@ -24,18 +24,9 @@
     <header class="hero">
         <div class="hero__scrim"></div>
         <div class="hero__content">
-            <a href="./allowlist.html" class="hero__allowlist-btn">
-                <svg class="hero__allowlist-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-                    <rect x="9" y="3" width="6" height="4" rx="1" />
-                    <path d="M9 12h6M9 16h6" />
-                </svg>
-                CHECK ALLOWLIST
-            </a>
             <h1 class="hero__wordmark">SHITBOXES</h1>
             <p class="hero__tagline">333 beat-up cars from an America that was never quite real.<br>Free mint. Base
-                mainnet.</p>
+                mainnet. Random token, luck of the draw.</p>
         </div>
     </header>
 
@@ -44,9 +35,9 @@
         <!-- Odometer supply counter -->
         <section class="odometer" aria-label="Mint progress">
             <div class="odometer__display" id="odometer-display" aria-live="polite">
-                <span class="odo-digits" id="odo-minted">000</span>
+                <span class="odo-digits" id="odometer-minted">000</span>
                 <span class="odo-slash">/</span>
-                <span class="odo-digits" id="odo-max">333</span>
+                <span class="odo-digits" id="odometer-total">333</span>
             </div>
             <p class="odometer__label">MINTED</p>
         </section>
@@ -55,7 +46,7 @@
         <section class="card" id="status-card">
 
             <div id="wallet-disconnected" class="state-block">
-                <p class="state-block__text">Connect a wallet to check your allowlist status.</p>
+                <p class="state-block__text">Connect a wallet to mint.</p>
                 <button id="connect-btn" class="btn btn--plate">CONNECT WALLET</button>
                 <button id="walletconnect-btn" class="btn btn--plate btn--outline">WALLETCONNECT</button>
                 <p class="no-wallet-hint" id="no-wallet-hint" hidden>
@@ -71,25 +62,13 @@
             </div>
 
             <div id="wallet-connected" class="state-block" hidden>
-                <p class="wallet-address" id="wallet-address-display"></p>
+                <p class="wallet-address" id="wallet-address"></p>
 
-                <!-- Mint status (shown when mint isn't open yet) -->
+                <!-- Mint status: mint isn't open yet -->
                 <div id="mint-not-open" class="state-block" hidden>
                     <p class="mint-status mint-status--closed">MINT NOT YET AVAILABLE</p>
                     <p class="state-block__text state-block__text--muted">Check back soon, or watch our socials for the
                         announcement.</p>
-                </div>
-
-                <!-- Allowlist checking -->
-                <div id="checking-allowlist" class="state-block" hidden>
-                    <p class="state-block__text">Checking allowlist…</p>
-                </div>
-
-                <!-- Not on allowlist -->
-                <div id="not-allowlisted" class="state-block" hidden>
-                    <p class="state-block__text state-block__text--muted">
-                        This wallet isn't on the allowlist for this phase.
-                    </p>
                 </div>
 
                 <!-- Already minted -->
@@ -104,25 +83,9 @@
 
                 <!-- Ready to mint -->
                 <div id="ready-to-mint" class="state-block" hidden>
-                    <p class="state-block__text">You're on the list. One free Shitbox, one transaction.</p>
+                    <p class="state-block__text">One free Shitbox. Random pick from what's left.</p>
                     <button id="mint-btn" class="btn btn--plate btn--large">MINT MY SHITBOX</button>
-                </div>
-
-                <!-- Pending tx -->
-                <div id="minting-pending" class="state-block" hidden>
-                    <p class="state-block__text">Confirming in your wallet…</p>
-                </div>
-
-                <!-- Success -->
-                <div id="minting-success" class="state-block" hidden>
-                    <p class="state-block__text">It's yours. Welcome to the junkyard.</p>
-                    <a id="tx-link" href="#" target="_blank" rel="noopener" class="tx-link">View transaction →</a>
-                </div>
-
-                <!-- Error -->
-                <div id="minting-error" class="state-block" hidden>
-                    <p class="state-block__text state-block__text--error" id="error-text"></p>
-                    <button id="retry-btn" class="btn btn--plate">TRY AGAIN</button>
+                    <p class="mint-status-message" id="mint-status"></p>
                 </div>
             </div>
 
